@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secret Letter 💌</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", cursive;
+    background: url("https://images.unsplash.com/photo-1526045612212-70caf35c14df") no-repeat center center/cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+}
+
+/* Pink overlay */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,192,203,0.8);
+    z-index: 0;
+}
+
+/* 🌸 Falling Lily Petals */
+.petal {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+    z-index: 0;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    background: #ffe6f0;
+    padding: 30px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 750px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    text-align: center;
+    margin: 40px 0;
+}
+
+h1 {
+    color: #ff3399;
+}
+
+p {
+    color: #333;
+    line-height: 1.7;
+    white-space: pre-line;
+    text-align: left;
+}
+
+/* Invitation card */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.card h2 {
+    color: #ff4da6;
+}
+
+/* Inputs */
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid pink;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #ff66b2;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff3385;
+}
+
+#letter {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 Lily Petals -->
+<script>
+for (let i = 0; i < 20; i++) {
+    let petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerHTML = "🌸";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+    petal.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(petal);
+}
+</script>
+
+<div class="container">
+
+<!-- PASSWORD PAGE -->
+<div id="login">
+    <h1>Enter Password 💕</h1>
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="checkPassword()">Open Letter</button>
+</div>
+
+<!-- LETTER PAGE -->
+<div id="letter">
+
+<h1>💌 A Letter For You</h1>
+
+<p>
+hai damia maisara by the time you reading this, im not here anymore.. just kidding.. hi pretty..
+
+since we kinda agree for date especially first date.. i think it should be proper then.. hmm what im gonna say ye..
+
+first of all im also like you i dont know who to talk, isolate, cry all of sudden whenever i felt tired or dissapointed with myself..
+
+the fact after get to know you i do realize like i met another fragile person that similar to me and idw you to always end up feeling that way since you can always rely on me whenever you sad, happy and angry..
+
+im sorry also because i also kinda lack in something that can be found in another man etc rich, handsome or whatever your type is..
+
+idk how to say but im a boring person also but i do everything just to make sure someone would be happy to be my partner..
+</p>
+
+<!-- INVITATION CARD -->
+<div class="card">
+    <h2>🌸 First Date Invitation 🌸</h2>
+
+    <p style="text-align:center;">
+    <b>Title :</b> Your First Date yang tak seberapa from me <br>
+    <b>Time :</b> Yet to be confirm from you <br>
+    <b>Venue :</b> One Utama Damansara <br>
+    <b>Item to bring :</b> Nothing bcs all on me  
+    (please leave your brain also kat rumah) 💗
+    </p>
+
+    <h3>Choose Your Free Date 📅</h3>
+    <input type="date" id="datePick">
+    <br><br>
+    <button onclick="sendWhatsApp()">Send Date 💌</button>
+
+    <p id="result"></p>
+</div>
+
+</div>
+</div>
+
+<!-- 🎵 Background Music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function checkPassword() {
+    var pass = document.getElementById("password").value;
+
+    if(pass === "maisara") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("letter").style.display = "block";
+        window.scrollTo(0,0);
+    } else {
+        alert("Wrong password 😢");
+    }
+}
+
+/* 📲 WhatsApp Auto Send */
+function sendWhatsApp() {
+    var date = document.getElementById("datePick").value;
+
+    if(date === "") {
+        alert("Pick a date first 💗");
+        return;
+    }
+
+    var phone = "601XXXXXXXXX"; 
+    // ⚠️ CHANGE to your number (Malaysia format without +)
+
+    var message = "Hi I choose this date for our first date ❤️ : " + date;
+
+    var url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
